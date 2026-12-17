@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather &amp; Zmanim — Kosher Web</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(196, 218, 255, 0.92), transparent 46%),
+        radial-gradient(circle at 92% 12%, rgba(252, 213, 211, 0.9), transparent 48%),
+        radial-gradient(circle at 14% 92%, rgba(253, 241, 200, 0.85), transparent 48%),
+        radial-gradient(circle at 86% 88%, rgba(203, 238, 224, 0.88), transparent 46%),
+        linear-gradient(135deg, #e9efff 0%, #f7eaf0 52%, #e9f5ee 100%);
+      color: #1c222b;
+      padding: 16px 20px 130px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Top Chrome Bar */
+    .top-bar {
+      max-width: 1120px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 6px 18px rgba(45, 55, 80, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #344054;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .circle-btn:hover {
+      background: rgba(255, 255, 255, 0.96);
+      transform: translateY(-1px);
+    }
+
+    /* Outer Lavender Frosted Frame */
+    .frame {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 34px;
+      background: rgba(238, 234, 248, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 24px 60px rgba(45, 55, 90, 0.08);
+    }
+
+    /* Main White Sheet */
+    .sheet {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 26px;
+      padding: 28px 34px 40px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Back + Search Pill */
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .nav-pill button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: #1f2937;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    /* Page Header */
+    .page-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .weather-app-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, #6cb2ff 0%, #5a8df6 52%, #7d80f2 100%);
+      box-shadow:
+        0 10px 22px rgba(90, 141, 246, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+
+    .page-head h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    .page-head p {
+      font-size: 14px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    /* Hero Weather Card */
+    .hero-card {
+      border-radius: 22px;
+      padding: 28px 30px;
+      background: linear-gradient(135deg, #f3f6fb 0%, #eef2f8 55%, #f5f7fb 100%);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .temp-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .temp-value {
+      font-size: 64px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #111827;
+    }
+
+    .temp-icon {
+      font-size: 60px;
+      line-height: 1;
+      filter: drop-shadow(0 8px 14px rgba(245, 175, 65, 0.25));
+    }
+
+    .condition-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-top: 4px;
+    }
+
+    .hl-text {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    /* Metric Pills */
+    .metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .metric-pill strong {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    /* Zmanim Section */
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 14px;
+    }
+
+    .zmanim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .zman-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f3f6fb 0%, #eef2f8 100%);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .zman-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(226, 232, 240, 0.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #475569;
+      flex-shrink: 0;
+    }
+
+    .zman-label {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .zman-time {
+      font-size: 19px;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 1px;
+    }
+
+    /* Other Days Row */
+    .other-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-switch {
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch.on {
+      background: #3b82f6;
+    }
+
+    .toggle-switch.on::after {
+      transform: translateX(16px);
+    }
+
+    .days-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      font-size: 14px;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .day-pill:hover {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .day-pill.active {
+      background: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.16);
+      font-weight: 600;
+    }
+
+    .day-pill strong {
+      color: #111827;
+    }
+
+    .forecast-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1px solid rgba(203, 213, 225, 0.95);
+      font-size: 14px;
+      font-weight: 500;
+      color: #1f2937;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .forecast-btn:hover {
+      background: #eef2f6;
+    }
+
+    /* Floating Bottom Dock */
+    .dock-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .explore-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+      font-size: 13px;
+      font-weight: 500;
+      color: #1f2937;
+      cursor: pointer;
+    }
+
+    .dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+
+    .dock-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease;
+    }
+
+    .dock-icon:hover { transform: translateY(-3px); }
+    .dock-icon.green { background: #1aa053; }
+    .dock-icon.red { background: #e5534b; }
+    .dock-icon.blue { background: #2d72f6; }
+    .dock-icon.dark { background: #111315; }
+
+    @media (max-width: 780px) {
+      .sheet { padding: 20px 18px 28px; }
+      .zmanim-grid { grid-template-columns: 1fr; }
+      .temp-value { font-size: 52px; }
+      .hero-card { padding: 20px; }
+    }
+
+    /* Preview badge (added by Muse — not part of the pasted design) */
+    .preview-badge {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: #F59E0B;
+      color: #111;
+      font: 700 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: .08em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-badge">PREVIEW — SAMPLE DATA</div>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button class="circle-btn" title="Search" onclick="alert('Search opened')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.5-3.5"></path>
+      </svg>
+    </button>
+    <button class="circle-btn" title="Menu" onclick="alert('Menu opened')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <circle cx="12" cy="5" r="1.8"></circle>
+        <circle cx="12" cy="12" r="1.8"></circle>
+        <circle cx="12" cy="19" r="1.8"></circle>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Frame -->
+  <div class="frame">
+    <main class="sheet">
+      <!-- Back & Search Pill -->
+      <div class="nav-pill">
+        <button title="Back" onclick="history.back()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <button title="Search" onclick="alert('Search Weather & Zmanim')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Heading -->
+      <div class="page-head">
+        <div class="weather-app-icon">&#9925;</div>
+        <div>
+          <h1>Weather &amp; Zmanim</h1>
+          <p id="subTitle">Today's forecast and daily times</p>
+        </div>
+      </div>
+
+      <!-- Hero Weather Card -->
+      <section class="hero-card">
+        <div class="hero-left">
+          <div class="temp-row">
+            <div class="temp-value" id="tempVal">42&deg;F</div>
+            <div class="temp-icon" id="tempIcon">&#9925;</div>
+          </div>
+          <div class="condition-text" id="condText">Partly Cloudy</div>
+          <div class="hl-text" id="hlText">H: 46&deg; &nbsp;L: 31&deg;</div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-pill">&#128167; Humidity <strong id="humVal">58%</strong></div>
+          <div class="metric-pill">&#128168; Wind <strong id="windVal">8 mph</strong></div>
+          <div class="metric-pill">&#9728;&#65039; UV <strong id="uvVal">Low</strong></div>
+          <div class="metric-pill">&#127777;&#65039; Feels Like <strong id="feelVal">39&deg;</strong></div>
+        </div>
+      </section>
+
+      <!-- Today's Zmanim -->
+      <section>
+        <h2 class="section-title" id="zmanHeading">Today's Zmanim</h2>
+        <div class="zmanim-grid">
+          <div class="zman-card">
+            <div class="zman-icon">&#127749;</div>
+            <div>
+              <div class="zman-label">Sunrise</div>
+              <div class="zman-time" id="sunriseVal">7:14 AM</div>
+            </div>
+          </div>
+          <div class="zman-card">
+            <div class="zman-icon">&#127751;</div>
+            <div>
+              <div class="zman-label">Sunset</div>
+              <div class="zman-time" id="sunsetVal">4:30 PM</div>
+            </div>
+          </div>
+          <div class="zman-card">
+            <div class="zman-icon">&#128367;&#65039;</div>
+            <div>
+              <div class="zman-label">Candle Lighting</div>
+              <div class="zman-time" id="candleVal">4:12 PM</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Other Days Toggle + Pills -->
+      <section>
+        <div class="other-header">
+          <span class="section-title" style="margin-bottom:0;">Other Days</span>
+          <div class="toggle-switch" id="otherToggle" onclick="toggleOtherDays()"></div>
+        </div>
+        <div class="days-row" id="daysRow">
+          <button class="day-pill active" onclick="selectDay('fri', this)">&#9925; Fri <strong>44&deg;</strong></button>
+          <button class="day-pill" onclick="selectDay('sat', this)">&#9925; Sat <strong>39&deg;</strong></button>
+          <button class="day-pill" onclick="selectDay('sun', this)">&#9925; Sun <strong>41&deg;</strong></button>
+          <button class="day-pill" onclick="selectDay('mon', this)">&#9925; Mon <strong>45&deg;</strong></button>
+          <button class="day-pill" onclick="selectDay('tue', this)">&#9925; Tue <strong>47&deg;</strong></button>
+          <button class="forecast-btn" onclick="alert('7-day forecast drawer opened')">View 7-day forecast &rarr;</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Bottom Dock -->
+  <div class="dock-wrap">
+    <button class="explore-pill" onclick="alert('All services drawer')">
+      <span>&#10303;</span>
+      <span>Tap to explore all services</span>
+      <span>&#8963;</span>
+    </button>
+    <div class="dock">
+      <button class="dock-icon green" title="Deals">&#127991;&#65039;</button>
+      <button class="dock-icon red" title="Locations">&#128205;</button>
+      <button class="dock-icon blue" title="Wallet">&#128274;</button>
+      <button class="dock-icon dark" title="All Apps">&#9638;</button>
+    </div>
+  </div>
+
+  <script>
+    const forecast = {
+      fri: {
+        label: "Friday",
+        temp: "44°F", cond: "Partly Cloudy", hl: "H: 47°  L: 32°",
+        hum: "55%", wind: "7 mph", uv: "Low", feel: "41°",
+        sunrise: "7:15 AM", sunset: "4:31 PM", candle: "4:13 PM"
+      },
+      sat: {
+        label: "Saturday",
+        temp: "39°F", cond: "Mostly Cloudy", hl: "H: 41°  L: 28°",
+        hum: "64%", wind: "11 mph", uv: "Low", feel: "34°",
+        sunrise: "7:16 AM", sunset: "4:31 PM", candle: "5:15 PM (Havdalah)"
+      },
+      sun: {
+        label: "Sunday",
+        temp: "41°F", cond: "Sunny Breaks", hl: "H: 43°  L: 30°",
+        hum: "52%", wind: "9 mph", uv: "Low", feel: "37°",
+        sunrise: "7:16 AM", sunset: "4:31 PM", candle: "—"
+      },
+      mon: {
+        label: "Monday",
+        temp: "45°F", cond: "Partly Sunny", hl: "H: 48°  L: 33°",
+        hum: "49%", wind: "6 mph", uv: "Low", feel: "43°",
+        sunrise: "7:17 AM", sunset: "4:32 PM", candle: "—"
+      },
+      tue: {
+        label: "Tuesday",
+        temp: "47°F", cond: "Clear & Crisp", hl: "H: 50°  L: 35°",
+        hum: "46%", wind: "5 mph", uv: "Low", feel: "45°",
+        sunrise: "7:17 AM", sunset: "4:32 PM", candle: "—"
+      }
+    };
+
+    function selectDay(key, btn) {
+      const d = forecast[key];
+      document.querySelectorAll(".day-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.getElementById("subTitle").textContent = `${d.label}'s forecast and daily times`;
+      document.getElementById("zmanHeading").textContent = `${d.label}'s Zmanim`;
+      document.getElementById("tempVal").textContent = d.temp;
+      document.getElementById("condText").textContent = d.cond;
+      document.getElementById("hlText").textContent = d.hl;
+      document.getElementById("humVal").textContent = d.hum;
+      document.getElementById("windVal").textContent = d.wind;
+      document.getElementById("uvVal").textContent = d.uv;
+      document.getElementById("feelVal").textContent = d.feel;
+      document.getElementById("sunriseVal").textContent = d.sunrise;
+      document.getElementById("sunsetVal").textContent = d.sunset;
+      document.getElementById("candleVal").textContent = d.candle;
+    }
+
+    function toggleOtherDays() {
+      const sw = document.getElementById("otherToggle");
+      sw.classList.toggle("on");
+    }
+  </script>
+</body>
+</html>
