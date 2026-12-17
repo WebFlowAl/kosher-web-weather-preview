@@ -430,6 +430,36 @@
       .hero-card { padding: 20px; }
     }
 
+    /* Glass icons — professional frosted-glass tiles, no emoji */
+    .glass-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 8px rgba(45, 55, 80, 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+
+    .m-ico { width: 24px; height: 24px; border-radius: 8px; }
+    .m-ico svg { width: 15px; height: 15px; }
+    .ico-blue { color: #3B82F6; background: linear-gradient(145deg, rgba(219, 234, 254, 0.9), rgba(191, 219, 254, 0.55)); }
+    .ico-teal { color: #0E9594; background: linear-gradient(145deg, rgba(204, 251, 241, 0.9), rgba(153, 246, 228, 0.5)); }
+    .ico-amber { color: #D97706; background: linear-gradient(145deg, rgba(254, 243, 199, 0.95), rgba(253, 230, 138, 0.55)); }
+    .ico-rose { color: #E11D63; background: linear-gradient(145deg, rgba(255, 228, 230, 0.95), rgba(254, 205, 211, 0.55)); }
+
+    .zman-icon svg { width: 22px; height: 22px; }
+    .zman-icon.tint-amber { background: linear-gradient(145deg, rgba(254, 243, 199, 0.95), rgba(253, 230, 138, 0.5)); color: #D97706; border-color: rgba(253, 230, 138, 0.8); }
+    .zman-icon.tint-rose { background: linear-gradient(145deg, rgba(255, 228, 230, 0.95), rgba(254, 205, 211, 0.5)); color: #E11D63; border-color: rgba(254, 205, 211, 0.8); }
+    .zman-icon.tint-violet { background: linear-gradient(145deg, rgba(237, 233, 254, 0.95), rgba(221, 214, 254, 0.55)); color: #7C3AED; border-color: rgba(221, 214, 254, 0.8); }
+
+    .temp-icon svg { width: 64px; height: 64px; display: block; }
+    .weather-app-icon svg { width: 32px; height: 32px; }
+    .day-pill svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .explore-pill svg { width: 15px; height: 15px; }
+    .dock-icon svg { width: 22px; height: 22px; }
+
     /* Preview badge (added by Muse — not part of the pasted design) */
     .preview-badge {
       position: fixed;
@@ -488,7 +518,7 @@
 
       <!-- Heading -->
       <div class="page-head">
-        <div class="weather-app-icon">&#9925;</div>
+        <div class="weather-app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 2.5v1.4M2.5 8h1.4M3.9 3.9l1 1M12.1 3.9l-1 1"/><path d="M10 20h7.2a3.8 3.8 0 0 0 .7-7.5A5 5 0 0 0 8.2 14.2 3.4 3.4 0 0 0 10 20z" fill="rgba(255,255,255,0.30)" stroke="none"/></svg></div>
         <div>
           <h1>Weather &amp; Zmanim</h1>
           <p id="subTitle">Today's forecast and daily times</p>
@@ -500,17 +530,17 @@
         <div class="hero-left">
           <div class="temp-row">
             <div class="temp-value" id="tempVal">42&deg;F</div>
-            <div class="temp-icon" id="tempIcon">&#9925;</div>
+            <div class="temp-icon" id="tempIcon"><svg viewBox="0 0 64 64"><circle cx="24" cy="22" r="9" fill="#FBBF24"/><g stroke="#F59E0B" stroke-width="3" stroke-linecap="round"><path d="M24 5v4M7 22h4M11 9l3 3M37 9l-3 3"/></g><path d="M20 50h26a8 8 0 0 0 1.6-15.8A12 12 0 0 0 24.6 37.6 7.6 7.6 0 0 0 20 50z" fill="#93C5FD" stroke="#3B82F6" stroke-width="2.5"/></svg></div>
           </div>
           <div class="condition-text" id="condText">Partly Cloudy</div>
           <div class="hl-text" id="hlText">H: 46&deg; &nbsp;L: 31&deg;</div>
         </div>
 
         <div class="metrics-row">
-          <div class="metric-pill">&#128167; Humidity <strong id="humVal">58%</strong></div>
-          <div class="metric-pill">&#128168; Wind <strong id="windVal">8 mph</strong></div>
-          <div class="metric-pill">&#9728;&#65039; UV <strong id="uvVal">Low</strong></div>
-          <div class="metric-pill">&#127777;&#65039; Feels Like <strong id="feelVal">39&deg;</strong></div>
+          <div class="metric-pill"><span class="glass-ico m-ico ico-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3.2 3.8 5.5 6.8 5.5 9.5a5.5 5.5 0 1 1-11 0C6.5 10.3 8.8 7.3 12 3.5z"/></svg></span> Humidity <strong id="humVal">58%</strong></div>
+          <div class="metric-pill"><span class="glass-ico m-ico ico-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h8.5a2.75 2.75 0 1 0-2.7-3.4M2 12.5h13.5a2.75 2.75 0 1 1-2.7 3.4"/></svg></span> Wind <strong id="windVal">8 mph</strong></div>
+          <div class="metric-pill"><span class="glass-ico m-ico ico-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></span> UV <strong id="uvVal">Low</strong></div>
+          <div class="metric-pill"><span class="glass-ico m-ico ico-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4a2 2 0 1 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg></span> Feels Like <strong id="feelVal">39&deg;</strong></div>
         </div>
       </section>
 
@@ -519,21 +549,21 @@
         <h2 class="section-title" id="zmanHeading">Today's Zmanim</h2>
         <div class="zmanim-grid">
           <div class="zman-card">
-            <div class="zman-icon">&#127749;</div>
+            <div class="zman-icon tint-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18a5.5 5.5 0 0 1 11 0"/><path d="M12 2.5V7M9.8 4.7L12 2.5l2.2 2.2"/><path d="M3 21h18M2 18h2.5M19.5 18H22"/></svg></div>
             <div>
               <div class="zman-label">Sunrise</div>
               <div class="zman-time" id="sunriseVal">7:14 AM</div>
             </div>
           </div>
           <div class="zman-card">
-            <div class="zman-icon">&#127751;</div>
+            <div class="zman-icon tint-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18a5.5 5.5 0 0 1 11 0"/><path d="M12 7V2.5M9.8 4.8L12 7l2.2-2.2"/><path d="M3 21h18M2 18h2.5M19.5 18H22"/></svg></div>
             <div>
               <div class="zman-label">Sunset</div>
               <div class="zman-time" id="sunsetVal">4:30 PM</div>
             </div>
           </div>
           <div class="zman-card">
-            <div class="zman-icon">&#128367;&#65039;</div>
+            <div class="zman-icon tint-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.3 1.7 2 2.9 2 4.1a2 2 0 1 1-4 0C10 4.9 10.7 3.7 12 2z" fill="currentColor" fill-opacity="0.25"/><path d="M12 8.7v1.8M8.5 10.5h7V20a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8.5 20z"/></svg></div>
             <div>
               <div class="zman-label">Candle Lighting</div>
               <div class="zman-time" id="candleVal">4:12 PM</div>
@@ -549,11 +579,11 @@
           <div class="toggle-switch" id="otherToggle" onclick="toggleOtherDays()"></div>
         </div>
         <div class="days-row" id="daysRow">
-          <button class="day-pill active" onclick="selectDay('fri', this)">&#9925; Fri <strong>44&deg;</strong></button>
-          <button class="day-pill" onclick="selectDay('sat', this)">&#9925; Sat <strong>39&deg;</strong></button>
-          <button class="day-pill" onclick="selectDay('sun', this)">&#9925; Sun <strong>41&deg;</strong></button>
-          <button class="day-pill" onclick="selectDay('mon', this)">&#9925; Mon <strong>45&deg;</strong></button>
-          <button class="day-pill" onclick="selectDay('tue', this)">&#9925; Tue <strong>47&deg;</strong></button>
+          <button class="day-pill active" onclick="selectDay('fri', this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.4" fill="#F59E0B"/><path d="M8 21h9.2a4.3 4.3 0 0 0 .8-8.5A5.6 5.6 0 0 0 7.2 14.4 3.7 3.7 0 0 0 8 21z" fill="#93C5FD"/></svg> Fri <strong>44&deg;</strong></button>
+          <button class="day-pill" onclick="selectDay('sat', this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.4" fill="#F59E0B"/><path d="M8 21h9.2a4.3 4.3 0 0 0 .8-8.5A5.6 5.6 0 0 0 7.2 14.4 3.7 3.7 0 0 0 8 21z" fill="#93C5FD"/></svg> Sat <strong>39&deg;</strong></button>
+          <button class="day-pill" onclick="selectDay('sun', this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.4" fill="#F59E0B"/><path d="M8 21h9.2a4.3 4.3 0 0 0 .8-8.5A5.6 5.6 0 0 0 7.2 14.4 3.7 3.7 0 0 0 8 21z" fill="#93C5FD"/></svg> Sun <strong>41&deg;</strong></button>
+          <button class="day-pill" onclick="selectDay('mon', this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.4" fill="#F59E0B"/><path d="M8 21h9.2a4.3 4.3 0 0 0 .8-8.5A5.6 5.6 0 0 0 7.2 14.4 3.7 3.7 0 0 0 8 21z" fill="#93C5FD"/></svg> Mon <strong>45&deg;</strong></button>
+          <button class="day-pill" onclick="selectDay('tue', this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.4" fill="#F59E0B"/><path d="M8 21h9.2a4.3 4.3 0 0 0 .8-8.5A5.6 5.6 0 0 0 7.2 14.4 3.7 3.7 0 0 0 8 21z" fill="#93C5FD"/></svg> Tue <strong>47&deg;</strong></button>
           <button class="forecast-btn" onclick="alert('7-day forecast drawer opened')">View 7-day forecast &rarr;</button>
         </div>
       </section>
@@ -563,15 +593,15 @@
   <!-- Floating Bottom Dock -->
   <div class="dock-wrap">
     <button class="explore-pill" onclick="alert('All services drawer')">
-      <span>&#10303;</span>
+      <span style="display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor" stroke="none"/></svg></span>
       <span>Tap to explore all services</span>
-      <span>&#8963;</span>
+      <span style="display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14l7-6 7 6"/></svg></span>
     </button>
     <div class="dock">
-      <button class="dock-icon green" title="Deals">&#127991;&#65039;</button>
-      <button class="dock-icon red" title="Locations">&#128205;</button>
-      <button class="dock-icon blue" title="Wallet">&#128274;</button>
-      <button class="dock-icon dark" title="All Apps">&#9638;</button>
+      <button class="dock-icon green" title="Deals"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.3" fill="#ffffff" stroke="none"/></svg></button>
+      <button class="dock-icon red" title="Locations"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+      <button class="dock-icon blue" title="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><circle cx="16.8" cy="14.8" r="1.2" fill="#ffffff" stroke="none"/></svg></button>
+      <button class="dock-icon dark" title="All Apps"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
     </div>
   </div>
 
